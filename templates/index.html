@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人简介 | 我的学习主页</title>
+  <style>
+    /* ========== 全局样式 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #1b2a5e 0%, #0b1020 45%, #070b16 100%);
+      color: #e6ecff;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* ========== 顶部导航 ========== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 16, 32, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #6ee7ff, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #b8c4e8;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #6ee7ff;
+    }
+
+    /* ========== 首屏个人介绍 ========== */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding: 70px 0 40px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.45);
+      border: 4px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-text h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text .subtitle {
+      font-size: 17px;
+      color: #9fb0dd;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      background: rgba(110, 231, 255, 0.1);
+      border: 1px solid rgba(110, 231, 255, 0.3);
+      color: #a5e8ff;
+    }
+
+    /* ========== 板块标题 ========== */
+    section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      font-size: 26px;
+      margin-bottom: 22px;
+      padding-left: 14px;
+      border-left: 5px solid #6ee7ff;
+    }
+
+    .section-title small {
+      display: block;
+      font-size: 13px;
+      color: #8494c4;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* ========== 表格通用样式 ========== */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.04);
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: middle;
+    }
+
+    th {
+      background: rgba(99, 102, 241, 0.22);
+      color: #cfe3ff;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background 0.2s;
+    }
+
+    tbody tr:hover {
+      background: rgba(110, 231, 255, 0.07);
+    }
+
+    td:first-child {
+      color: #8fd8ff;
+      font-weight: 700;
+      white-space: nowrap;
+      width: 130px;
+    }
+
+    /* ========== 技能进度条 ========== */
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      min-width: 120px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+    }
+
+    .level {
+      font-size: 13px;
+      color: #9fb0dd;
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .skill-cell {
+      display: flex;
+      align-items: center;
+    }
+
+    /* ========== 图片框架区 ========== */
+    .photo-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .photo-link {
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(110, 231, 255, 0.35);
+      background: rgba(110, 231, 255, 0.08);
+      color: #cdefff;
+      transition: all 0.2s;
+    }
+
+    .photo-link:hover {
+      transform: translateY(-2px);
+      background: rgba(110, 231, 255, 0.18);
+      box-shadow: 0 8px 22px rgba(34, 211, 238, 0.25);
+    }
+
+    .photo-link.active {
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .frame-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
+      background: #0f172a;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 480px;
+      border: none;
+    }
+
+    .tip {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #8494c4;
+    }
+
+    /* ========== 页脚 ========== */
+    footer {
+      text-align: center;
+      padding: 34px 0 46px;
+      color: #6b7bb0;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 30px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-text h1 {
+        font-size: 29px;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+      iframe {
+        height: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== 顶部导航 ========== -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="logo">My Profile</div>
+    <div class="nav-links">
+      <a href="#info">基本信息</a>
+      <a href="#skills">技能</a>
+      <a href="#plan">学习规划</a>
+      <a href="#photos">图片展示</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== 首屏 ========== -->
+<header class="container hero">
+  <div class="avatar">神</div>
+  <div class="hero-text">
+    <h1>李延锋</h1>
+    <p class="subtitle">计算机网络技术专业 · 网络安全方向学习者</p>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">C / C++</span>
+      <span class="tag">HTML / CSS / JS</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Web 安全</span>
+      <span class="tag">专升本备考</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== 基本信息表格 ========== -->
+<section id="info" class="container">
+  <h2 class="section-title">基本信息
+    <small>把“你的姓名”、联系方式等占位内容替换成真实信息即可</small>
+  </h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td>姓名</td>
+          <td>李延锋</td>
+        </tr>
+        <tr>
+          <td>学校</td>
+          <td>福建船政交通职业学院</td>
+        </tr>
+        <tr>
+          <td>专业 / 年级</td>
+          <td>计算机网络技术 · 大一</td>
+        </tr>
+        <tr>
+          <td>学习方向</td>
+          <td>网络安全为主，同时补全后端开发、数据库与计算机基础</td>
+        </tr>
+        <tr>
+          <td>短期目标</td>
+          <td>完成 Python + MySQL 登录项目，掌握 SQL 注入、XSS 等基础 Web 漏洞原理</td>
+        </tr>
+        <tr>
+          <td>长期目标</td>
+          <td>福建专升本（信息技术方向），向网络安全工程师方向发展</td>
+        </tr>
+        <tr>
+          <td>邮箱 / 电话</td>
+          <td>2393529607@qq.com ｜ 193-0608-1693</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 技能表格 ========== -->
+<section id="skills" class="container">
+  <h2 class="section-title">技能掌握情况
+    <small>进度条仅为自我评估，可按实际情况修改百分比</small>
+  </h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>技术 / 能力</th>
+          <th>掌握程度</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HTML / CSS / JavaScript</td>
+          <td>
+            <div class="skill-cell">
+              <div class="bar"><span style="width:65%"></span></div>
+              <span class="level">入门进阶</span>
+            </div>
+          </td>
+          <td>能独立写静态页面、基础样式与简单交互</td>
+        </tr>
+        <tr>
+          <td>Python</td>
+          <td>
+            <div class="skill-cell">
+              <div class="bar"><span style="width:70%"></span></div>
+              <span class="level">基础扎实</span>
+            </div>
+          </td>
+          <td>掌握函数、集合、字典、字符串、文件与类的基础用法</td>
+        </tr>
+        <tr>
+          <td>C / C++</td>
+          <td>
+            <div class="skill-cell">
+              <div class="bar"><span style="width:55%"></span></div>
+              <span class="level">入门</span>
+            </div>
+          </td>
+          <td>了解语法、数组、指针与面向对象基础</td>
+        </tr>
+        <tr>
+          <td>MySQL</td>
+          <td>
+            <div class="skill-cell">
+              <div class="bar"><span style="width:35%"></span></div>
+              <span class="level">学习中</span>
+            </div>
+          </td>
+          <td>正在学习建表、增删改查、分组与多表连接</td>
+        </tr>
+        <tr>
+          <td>计算机网络 / Linux</td>
+          <td>
+            <div class="skill-cell">
+              <div class="bar"><span style="width:30%"></span></div>
+              <span class="level">学习中</span>
+            </div>
+          </td>
+          <td>了解 HTTP、TCP/IP 等概念，正在补常用 Linux 命令</td>
+        </tr>
+        <tr>
+          <td>网络安全</td>
+          <td>
+            <div class="skill-cell">
+              <div class="bar"><span style="width:25%"></span></div>
+              <span class="level">入门阶段</span>
+            </div>
+          </td>
+          <td>了解 SQL 注入、XSS、CSRF 等概念，计划在本地靶场练习</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 学习规划表格 ========== -->
+<section id="plan" class="container">
+  <h2 class="section-title">学习规划
+    <small>按阶段推进，每完成一项就打勾并补充作品链接</small>
+  </h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>阶段</th>
+          <th>主要任务</th>
+          <th>验收标准</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>第一阶段</td>
+          <td>MySQL 基础 + Python 连接数据库</td>
+          <td>独立完成注册、登录、用户信息查询的小项目</td>
+        </tr>
+        <tr>
+          <td>第二阶段</td>
+          <td>计算机网络、Linux 常用命令、Flask 后端</td>
+          <td>能抓包分析登录请求，理解 Cookie、Session 与 HTTP 状态码</td>
+        </tr>
+        <tr>
+          <td>第三阶段</td>
+          <td>Web 安全靶场：SQL 注入、XSS、文件上传等</td>
+          <td>在本地 DVWA / Pikachu 等靶场完成验证，并能说明修复方法</td>
+        </tr>
+        <tr>
+          <td>长期</td>
+          <td>专升本信息技术、英语四级、Java 基础与代码审计</td>
+          <td>按考试大纲刷题，逐步具备阅读 Java Web 项目源码的能力</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 图片框架：三个超链接 + iframe ========== -->
+<section id="photos" class="container">
+  <h2 class="section-title">图片展示
+    <small>点击下面三个链接，图片会在右侧框架（iframe）中切换</small>
+  </h2>
+
+  <div class="photo-buttons">
+    <!-- target="photoFrame" 表示链接内容在名为 photoFrame 的框架中打开 -->
+    <a class="photo-link active" href="#photo1" target="photoFrame" data-photo="1">图片一：个人照片</a>
+    <a class="photo-link" href="#photo2" target="photoFrame" data-photo="2">图片二：学习成果</a>
+    <a class="photo-link" href="#photo3" target="photoFrame" data-photo="3">图片三：精神状态</a>
+  </div>
+
+  <div class="frame-box">
+    <iframe name="photoFrame" title="图片展示框架" srcdoc=""></iframe>
+  </div>
+
+  <p class="tip">
+    换图方法：把你的图片命名为 photo1.jpg、photo2.jpg、photo3.jpg，
+    和本 HTML 文件放在同一个文件夹里；或者直接在下方改 src 里的文件名。
+  </p>
+
+  <!-- ================================================== -->
+  <!-- ★★★ 换图片只改这里！把引号里的 photo1.jpg 换成你的图片文件名 ★★★ -->
+  <!-- 图片要和 index.html 放在同一个文件夹里                        -->
+  <template id="photoTpl1">
+    <img src="/static/帅照.jpg" alt="图片一">
+  </template>
+
+  <template id="photoTpl2">
+    <img src="/static/111.png" alt="图片二">
+  </template>
+
+  <template id="photoTpl3">
+    <img src="/static/222.png" alt="图片三">
+  </template>
+  <!-- ================================================== -->
+</section>
+
+<footer>
+  © 2026 我的个人简介 · 用 HTML / CSS / JavaScript 制作
+</footer>
+
+<script>
+  function buildSrcdoc(num) {
+    var imgHtml = document.getElementById('photoTpl' + num).innerHTML;
+    return `
+      <!DOCTYPE html>
+      <html lang="zh-CN">
+      <head>
+        <meta charset="UTF-8">
+        <style>
+          * { margin:0; padding:0; box-sizing:border-box; }
+          body {
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#0b1224;
+            padding:16px;
+          }
+          img {
+            max-width:100%;
+            max-height:440px;
+            object-fit:contain;
+            border-radius:10px;
+            box-shadow:0 8px 30px rgba(0,0,0,.45);
+          }
+        </style>
+      </head>
+      <body>${imgHtml}</body>
+      </html>
+    `;
+  }
+
+  var iframe = document.querySelector('iframe[name="photoFrame"]');
+  var links = document.querySelectorAll('.photo-link');
+
+  function showPhoto(num) {
+    iframe.srcdoc = buildSrcdoc(num);
+
+    links.forEach(function (link) {
+      link.classList.remove('active');
+      if (link.getAttribute('data-photo') === String(num)) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      showPhoto(link.getAttribute('data-photo'));
+    });
+  });
+
+  // 默认显示第一张
+  showPhoto(1);
+</script>
+
+</body>
+</html>

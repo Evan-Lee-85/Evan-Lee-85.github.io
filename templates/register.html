@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>用户注册</title>
+<style>
+  body{display:flex;justify-content:center;align-items:center;height:100vh;margin:0;
+       font-family:Arial,"Microsoft YaHei";background:#f2f3f5}
+  .box{background:#fff;padding:30px 40px;border-radius:10px;width:300px;
+       box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  input{width:100%;box-sizing:border-box;padding:10px;margin-bottom:15px;
+        border:1px solid #ccc;border-radius:5px;font-size:14px}
+  button{width:100%;padding:10px;border:none;border-radius:5px;
+         background:#1677ff;color:#fff;font-size:16px}
+  .msg{color:red;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h2>用户注册</h2>
+    <p class="msg">{{ msg }}</p>
+    <form action="/register" method="post">
+      <input type="text" name="user" placeholder="设置账号" required>
+      <input type="password" name="pwd" placeholder="设置密码" required>
+      <button type="submit">注册</button>
+    </form>
+    <p style="text-align:center;margin-top:15px"><a href="/">返回登录</a></p>
+  </div>
+</body>
+</html>
